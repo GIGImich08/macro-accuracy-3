@@ -13,11 +13,14 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y cmake ninja-build build-essential git
 
-      - name: Clone Geode SDK Locally
+      - name: Clone Geode SDK
         run: |
-          git clone --recursive https://github.com/geode-sdk/geode.git geode-sdk
+          git clone --recursive https://github.com/geode-sdk/geode.git $GITHUB_WORKSPACE/geode-sdk
 
-      - name: Configure and Build Android 64
+      - name: Configure and Build
+        env:
+          GEODE_SDK: ${{ github.workspace }}/geode-sdk
         run: |
-          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DGEODE_TARGET=android64 -DGEODE_SDK=$PWD/geode-sdk
+          export GEODE_SDK=${{ github.workspace }}/geode-sdk
+          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DGEODE_TARGET=android64
           cmake --build build
