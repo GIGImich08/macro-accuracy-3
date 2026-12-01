@@ -8,19 +8,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Dependencies
+      - name: Install Build Tools
         run: |
           sudo apt-get update
           sudo apt-get install -y cmake ninja-build build-essential wget unzip
 
-      - name: Download and Setup Geode SDK
+      - name: Setup Geode CLI and Build
         run: |
-          mkdir -p geode-sdk
-          wget -q https://github.com/geode-sdk/geode/releases/latest/download/geode-sdk-linux.zip -O sdk.zip || wget -q https://github.com/geode-sdk/sdk/releases/latest/download/geode-sdk-linux.zip -O sdk.zip
-          unzip -q sdk.zip -d geode-sdk || true
-          echo "GEODE_SDK=$PWD/geode-sdk" >> $GITHUB_ENV
-
-      - name: Build Mod for Android 64
-        run: |
-          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DGEODE_TARGET=android64
-          cmake --build build
+          wget -q https://github.com/geode-sdk/cli/releases/latest/download/geode-cli-linux.zip -O geode.zip || true
+          unzip -q geode.zip || true
+          chmod +x geode || true
+          sudo mv geode /usr/local/bin/ || true
+          geode build --platform android64
