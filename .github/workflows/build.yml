@@ -8,20 +8,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.10'
-
-      - name: Install Geode CLI via Official Installer Script
+      - name: Install Dependencies
         run: |
-          python3 -m pip install --upgrade pip
-          pip install --user pipx
-          python3 -m pipx ensurepath
-          # Installazione ufficiale della CLI di Geode
-          pipx install geode-cli || pip install geode-cli
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build build-essential git
 
-      - name: Build Mod for Android 64
+      - name: Clone Geode SDK Locally
         run: |
-          export PATH="$HOME/.local/bin:$PATH"
-          geode build --platform android64
+          git clone --recursive https://github.com/geode-sdk/geode.git geode-sdk
+
+      - name: Configure and Build Android 64
+        run: |
+          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DGEODE_TARGET=android64 -DGEODE_SDK=$PWD/geode-sdk
+          cmake --build build
