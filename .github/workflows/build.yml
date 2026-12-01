@@ -8,8 +8,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Geode CLI
-        uses: geode-sdk/install-geode-cli@v1
+      - name: Install Geode CLI Manually
+        run: |
+          wget -q https://github.com/geode-sdk/cli/releases/latest/download/geode-cli-linux.zip
+          unzip geode-cli-linux.zip
+          chmod +x geode
+          sudo mv geode /usr/local/bin/
 
       - name: Build Mod for Android
         run: geode build --platform android64
