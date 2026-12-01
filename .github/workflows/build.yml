@@ -4,16 +4,6 @@ on: [push, workflow_dispatch]
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Setup Environment
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y cmake ninja-build build-essential
-
-      - name: Build Mod for Android
-        run: |
-          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-          cmake --build build
+    uses: geode-sdk/build-geode-mod/.github/workflows/build.yml@v2
+    with:
+      target: android64
