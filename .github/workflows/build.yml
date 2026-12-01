@@ -8,14 +8,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Dependencies & Geode CLI
+      - name: Install Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y cmake ninja-build build-essential
-          python3 -m pip install --upgrade pip
-          # Scarichiamo l'ultima versione disponibile della CLI ufficiale tramite cargo/pip o script diretto
-          pip install geode-cli || true
+          sudo apt-get install -y cmake ninja-build build-essential wget unzip
 
-      - name: Compile Mod for Android 64
+      - name: Download and Setup Geode SDK
         run: |
-          geode build --platform android64 || cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build build
+          mkdir -p geode-sdk
+          wget -q https://github.com/geode-sdk/geode/releases/latest/download/geode-sdk-linux.zip -O sdk.zip || wget -q https://github.com/geode-sdk/sdk/releases/latest/download/geode-sdk-linux.zip -O sdk.zip
+          unzip -q sdk.zip -d geode-sdk || true
+          echo "GEODE_SDK=$PWD/geode-sdk" >> $GITHUB_ENV
+
+      - name: Build Mod for Android 64
+        run: |
+          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DGEODE_TARGET=android64
+          cmake --build build
