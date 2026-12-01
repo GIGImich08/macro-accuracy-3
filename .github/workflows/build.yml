@@ -4,11 +4,6 @@ on: [push, workflow_dispatch]
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Build with Geode Action
-        uses: geode-sdk/build-geode-mod@main
-        with:
-          platforms: android64
+    uses: geode-sdk/build-geode-mod/.github/workflows/build.yml@main
+    with:
+      target: android64
