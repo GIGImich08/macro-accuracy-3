@@ -21,6 +21,5 @@ jobs:
         env:
           GEODE_SDK: ${{ github.workspace }}/geode-sdk
         run: |
-          export GEODE_SDK=${{ github.workspace }}/geode-sdk
-          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DGEODE_TARGET=android64
+          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DGEODE_TARGET_PLATFORM=android64 -DGEODE_TARGET=android64
           cmake --build build
