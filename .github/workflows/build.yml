@@ -8,13 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Build with Geode Action
+        uses: geode-sdk/build-geode-mod@main
         with:
-          node-version: '20'
-
-      - name: Install Geode CLI via NPM
-        run: npm install -g @geode-sdk/cli
-
-      - name: Build Mod for Android
-        run: geode build --platform android64
+          platforms: android64
