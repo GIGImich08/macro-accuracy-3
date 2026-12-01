@@ -8,10 +8,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up CMake
-        uses: jwlawson/actions-setup-cmake@v2
+      - name: Install Geode CLI
+        uses: geode-sdk/install-geode-cli@v1
 
-      - name: Build Android 64
-        run: |
-          cmake -B build -DCMAKE_BUILD_TYPE=Release
-          cmake --build build
+      - name: Build Mod for Android
+        run: geode build --platform android64
