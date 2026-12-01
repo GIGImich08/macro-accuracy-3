@@ -8,13 +8,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.10'
-
-      - name: Install Geode CLI
-        run: pip install geode-cli
+      - name: Install Geode CLI Official
+        run: |
+          wget -O geode.tar.gz https://github.com/geode-sdk/cli/releases/latest/download/geode-cli-linux.tar.gz || curl -L -o geode.tar.gz https://github.com/geode-sdk/cli/releases/latest/download/geode-cli-linux.tar.gz
+          tar -xzf geode.tar.gz
+          chmod +x geode
+          sudo mv geode /usr/local/bin/
 
       - name: Build Mod for Android
         run: geode build --platform android64
